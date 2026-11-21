@@ -1,0 +1,68 @@
+{
+  "domain": "https://hoopire.com",
+  "worker": "play",
+  "version_id": "7133fa64-b9b0-44e2-8efe-7156ca45b46b",
+  "source_commit": "6db12637b79e0df9973b9d4cc75919b0ba3ec797",
+  "static_upload": {
+    "new_or_modified": 10,
+    "already_uploaded": 152
+  },
+  "live_checks": [
+    {
+      "path": "/",
+      "passed": true
+    },
+    {
+      "path": "/basketball.html?mode=buzzer-beater",
+      "passed": true
+    },
+    {
+      "path": "/basketball.html?mode=dynasty-circuit",
+      "passed": true
+    },
+    {
+      "path": "/bubble-court/index.html",
+      "passed": true
+    },
+    {
+      "path": "/touchline-odyssey/app.js",
+      "passed": true
+    },
+    {
+      "path": "/touchline-odyssey/game.js",
+      "passed": true
+    },
+    {
+      "path": "/hoopire-nav.js",
+      "passed": true
+    },
+    {
+      "path": "/api/health",
+      "passed": true
+    },
+    {
+      "path": "/api/bubble/info",
+      "passed": true
+    },
+    {
+      "path": "/api/buzzer/leaderboard",
+      "passed": true
+    },
+    {
+      "path": "/ads.txt",
+      "passed": true
+    },
+    {
+      "path": "/privacy.html",
+      "passed": true
+    }
+  ],
+  "browser": {
+    "live_quiz_answer_scored": true,
+    "live_buzzer_direct_mode": true,
+    "homepage_featured": "Football Odyssey",
+    "mobile_width": 392,
+    "mobile_page_width": 392
+  },
+  "known_preexisting_test_failure": "legacy athlete palm misses the rim"
+}

@@ -716,3 +716,5 @@
 - Reuse existing Cloudflare Worker and custom domain; backend unchanged.
 - Validation: 493/494 existing checks pass; only known legacy athlete palm/rim failure remains. Focused navigation/UI checks 107/107 pass; browser navigation and mobile checks pass.
 - See docs/sprints/sprint-046-football-odyssey.md.
+
+Sprint 046 deployed and verified: https://hoopire.com now features Football Odyssey. Cloudflare version 7133fa64-b9b0-44e2-8efe-7156ca45b46b; 12 production route/API checks passed. Browser confirmed live scoring and Buzzer navigation. Release evidence: docs/evidence/hoopire-odyssey-20261121/.
