@@ -41,7 +41,7 @@ test('serves health status and the game interface', async () => {
     const page = await fetch(`${baseUrl}/`);
     assert.equal(page.status, 200);
     assert.match(page.headers.get('content-type'), /text\/html/);
-    assert.match(await page.text(), /Basketball Empire/);
+    assert.match(await page.text(), /Football Odyssey/);
   });
 });
 

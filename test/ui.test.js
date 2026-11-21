@@ -6,7 +6,7 @@ const path = require('node:path');
 const projectRoot = path.resolve(__dirname, '..');
 
 test('Basketball Empire opens on a game-mode hub with Dynasty Circuit as a playable mode', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
 
   assert.match(html, /id="mode-screen"/);
@@ -33,7 +33,7 @@ test('mode navigation opens Dynasty Circuit while room invites and saved session
 });
 
 test('Buzzer Beater is a playable mode with a complete solo challenge screen', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
 
   assert.match(html, /data-game-mode="buzzer-beater"/);
@@ -55,7 +55,7 @@ test('Buzzer Beater is a playable mode with a complete solo challenge screen', (
 });
 
 test('Buzzer Beater stays a simple tap-to-shoot game with a focused arena presentation', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/buzzer-beater.js'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
   const buzzerSection = html.match(/<section class="buzzer-screen[\s\S]*?<\/section>\s*<main class="game-stage/)[0];
@@ -81,7 +81,7 @@ test('Buzzer Beater renders side hoops with backboards and preserves a round bas
 });
 
 test('Buzzer Beater first level asks for four makes in sixty seconds', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/buzzer-beater.js'), 'utf8');
 
   assert.match(html, /id="buzzer-level"/);
@@ -92,7 +92,7 @@ test('Buzzer Beater first level asks for four makes in sixty seconds', () => {
 });
 
 test('Buzzer Beater continues into a moving-rim second level', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/buzzer-beater.js'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
 
@@ -105,7 +105,7 @@ test('Buzzer Beater continues into a moving-rim second level', () => {
 });
 
 test('Buzzer Beater shows a global top-five leaderboard and asks qualifying players about their nickname', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/buzzer-beater.js'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
 
@@ -122,7 +122,7 @@ test('Buzzer Beater shows a global top-five leaderboard and asks qualifying play
 });
 
 test('Buzzer Beater teaches repeated tap-to-fly shooting with an animated visual guide', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
 
   assert.match(html, /class="buzzer-shot-demo"/);
@@ -135,7 +135,7 @@ test('Buzzer Beater teaches repeated tap-to-fly shooting with an animated visual
 });
 
 test('Buzzer Beater presents a replayable how-to-play video with a visible basket', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/buzzer-beater.js'), 'utf8');
 
@@ -153,7 +153,7 @@ test('Buzzer Beater presents a replayable how-to-play video with a visible baske
 });
 
 test('Buzzer tutorial visibly demonstrates press, rise, fall, and press again', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
 
   assert.match(html, /class="buzzer-demo-tap-button"[^>]*><b>TAP<\/b><span>PRESS AGAIN<\/span>/);
@@ -167,7 +167,7 @@ test('Buzzer tutorial visibly demonstrates press, rise, fall, and press again', 
 });
 
 test('Buzzer tutorial mirrors the live ball pulse, smoke trail, and height shadow', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
 
   assert.match(html, /class="buzzer-demo-ball-shadow"/);
@@ -180,7 +180,7 @@ test('Buzzer tutorial mirrors the live ball pulse, smoke trail, and height shado
 });
 
 test('Buzzer Beater removes the power meter and applies another flap on every pointer press', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/buzzer-beater.js'), 'utf8');
 
@@ -237,7 +237,7 @@ test('Buzzer Beater mode navigation opens the challenge and can return to the ar
 });
 
 test('game screen contains the board, four-player scoreboard, court action area, and activity feed', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
 
   assert.match(html, /Basketball Empire/);
   assert.match(html, /id="player-rail"/);
@@ -282,7 +282,7 @@ test('all 22 teams have unique reusable SVG logo symbols', () => {
 });
 
 test('current player can open team card details with buy, sell, and recruit costs', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
 
   assert.match(html, /id="team-card-dialog"/);
@@ -295,7 +295,7 @@ test('current player can open team card details with buy, sell, and recruit cost
 });
 
 test('uses a restrained website background and keeps the game history on the court', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
   const courtStart = html.indexOf('id="court-center"');
   const feedStart = html.indexOf('id="activity-feed"');
@@ -314,7 +314,7 @@ test('uses an elevated full-court arena wallpaper inside the central board box',
 });
 
 test('mobile layout keeps the game touch-friendly without shrinking the board into unreadable cells', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
 
   assert.match(html, /class="board-scroll-hint"/);
@@ -328,7 +328,7 @@ test('mobile layout keeps the game touch-friendly without shrinking the board in
 });
 
 test('player interface supports creating, joining, readying, and sharing a live room', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
 
   assert.match(html, /id="lobby-screen"/);
@@ -345,7 +345,7 @@ test('player interface supports creating, joining, readying, and sharing a live 
 });
 
 test('host can choose 3, 5, 10, 15, 20 minutes, or an unlimited match', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
 
   assert.match(html, /id="match-duration"/);
@@ -362,7 +362,7 @@ test('host can choose 3, 5, 10, 15, 20 minutes, or an unlimited match', () => {
 });
 
 test('create and join screen includes an in-page player rulebook', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
 
@@ -379,7 +379,7 @@ test('create and join screen includes an in-page player rulebook', () => {
 });
 
 test('lobby offers a five-step quick start guide with complete rulebook access', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
 
   assert.match(html, /id="open-quick-guide-button"/);
@@ -396,7 +396,7 @@ test('lobby offers a five-step quick start guide with complete rulebook access',
 });
 
 test('quick start guide supports navigation, dismissal persistence, and room shortcuts', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
 
@@ -417,7 +417,7 @@ test('quick start guide supports navigation, dismissal persistence, and room sho
 });
 
 test('entry forms use player-name initials without avatar upload controls', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
 
   assert.doesNotMatch(html, /Player avatar/);
@@ -430,7 +430,7 @@ test('entry forms use player-name initials without avatar upload controls', () =
 });
 
 test('live game controls cover sign, decline, roll, and end-turn decisions', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
 
   assert.match(html, /id="decision-panel"/);
@@ -443,7 +443,7 @@ test('live game controls cover sign, decline, roll, and end-turn decisions', () 
 });
 
 test('live auction shows the high bid, five-second clock, and three bid increments', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
 
@@ -460,7 +460,7 @@ test('live auction shows the high bid, five-second clock, and three bid incremen
 });
 
 test('player rail labels the host and exposes an in-game host end button', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
 
   assert.match(html, /id="end-game-button"/);
@@ -470,7 +470,7 @@ test('player rail labels the host and exposes an in-game host end button', () =>
 });
 
 test('every player can leave the saved game and return to create or join', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
 
   assert.match(html, /id="leave-game-button"/);
@@ -483,7 +483,7 @@ test('every player can leave the saved game and return to create or join', () =>
 });
 
 test('dice use a standard dice presentation without the basketball-shot treatment', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
 
@@ -494,7 +494,7 @@ test('dice use a standard dice presentation without the basketball-shot treatmen
 });
 
 test('team cards show recruited players and the current landing payment', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
 
   assert.match(html, /id="card-recruited-players"/);
@@ -520,7 +520,7 @@ test('asset prices stay visible in badges outside the block content', () => {
 });
 
 test('owned team cards expose recruit and mortgage actions', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
 
   assert.match(html, /id="recruit-star-button"/);
@@ -632,7 +632,7 @@ test('dice faces overlap into compact rounded edges and the throw stays restrain
 });
 
 test('dice use a WebGL canvas with rounded solid geometry and retain accessible fallbacks', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const dice3d = fs.readFileSync(path.join(projectRoot, 'public/dice-3d.js'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
 
@@ -813,7 +813,7 @@ test('finished matches announce the champion and disable turn actions', () => {
 });
 
 test('front office contains useful Recruit, Trade, and Teams sections', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
 
   assert.match(html, /id="front-office-dialog"/);
@@ -827,7 +827,7 @@ test('front office contains useful Recruit, Trade, and Teams sections', () => {
 });
 
 test('rent payments have an animated courtside callout with payer and recipient', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
 
@@ -868,7 +868,7 @@ test('token movement follows the recorded Richup-style hop, trail, and corner rh
 });
 
 test('all special spaces are clickable and open an explanation card', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
 
   assert.match(html, /id="space-guide-dialog"/);
@@ -886,7 +886,7 @@ test('Tip-Off guide explains the exact-landing 300 point bonus', () => {
 });
 
 test('deployed browsers receive the current interface assets instead of stale cached files', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
 
   assert.match(html, /styles\.css\?v=20261006h/);
   assert.match(html, /app\.js\?v=20261005c/);
@@ -901,7 +901,7 @@ test('API requests report an understandable connection error when a tunnel retur
 });
 
 test('opening the HTML file redirects to the live server before API requests run', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const redirectPosition = html.indexOf("window.location.protocol === 'file:'");
   const appPosition = html.indexOf('app.js?v=');
 
@@ -930,7 +930,7 @@ test('match clock counts down from the synchronized server start time', () => {
 });
 
 test('interface reveals shared event cards with a broadcast animation', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
   assert.match(html, /id="card-draw-overlay"/);
@@ -947,7 +947,7 @@ test('dice render accessible pips without a printed number', () => {
 });
 
 test('routes and labs expose price and revenue details', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
   assert.match(html, /id="space-guide-costs"/);
   assert.match(script, /25 \/ 50 \/ 100 \/ 200/);
@@ -963,7 +963,7 @@ test('front office offers eight named prospects with recruit actions', () => {
 });
 
 test('interface shows a ten-minute match clock and asset owner names', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
   assert.match(html, /id="timer">10:00/);
   assert.match(script, /matchDurationSeconds/);
@@ -972,7 +972,7 @@ test('interface shows a ten-minute match clock and asset owner names', () => {
 });
 
 test('court history is an unboxed stream of downward fading lines', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
   const courtStart = html.indexOf('id="court-center"');
@@ -1007,14 +1007,14 @@ test('purchased spaces flash in the buyer color', () => {
 });
 
 test('trade access and current-player banner are clear', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
   assert.ok(html.indexOf('class="turn-banner"') < html.indexOf('class="dice-tray"'));
   assert.match(script, /Swap PTS, teams, routes, or labs/);
 });
 
 test('balance changes animate green gains and red losses beside each player', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
   assert.match(html, /id="balance-change-layer"/);
@@ -1026,7 +1026,7 @@ test('balance changes animate green gains and red losses beside each player', ()
 });
 
 test('trade desk creates real point and asset offers after selecting a rival', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
   assert.match(html, /id="trade-dialog"/);
   assert.match(script, /CREATE TRADE/);
@@ -1037,7 +1037,7 @@ test('trade desk creates real point and asset offers after selecting a rival', (
 });
 
 test('trade recipients receive a synchronized actionable offer alert', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
 
@@ -1052,7 +1052,7 @@ test('trade recipients receive a synchronized actionable offer alert', () => {
 });
 
 test('franchise controls say My Teams and expose bankruptcy when insolvent', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
   assert.match(html, /> My Teams</);
   assert.match(html, /id="bankrupt-button"/);
@@ -1061,7 +1061,7 @@ test('franchise controls say My Teams and expose bankruptcy when insolvent', () 
 });
 
 test('brand mark uses an accessible basketball svg with curved seams', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   assert.match(html, /class="brand-ball"/);
   assert.match(html, /<circle/);
   assert.match(html, /<path/);
@@ -1085,7 +1085,7 @@ test('dice mimic tactile white 3D dice and contain pips only', () => {
 });
 
 test('bankruptcy remains visible but disabled until the player is insolvent', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
   assert.match(html, /class="bankrupt-button" id="bankrupt-button"/);
   assert.match(script, /bankruptButton\.disabled = !canDeclareBankruptcy/);
@@ -1093,7 +1093,7 @@ test('bankruptcy remains visible but disabled until the player is insolvent', ()
 });
 
 test('auction uses a full overlay with bid progress and an asset card', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
   assert.match(html, /id="auction-progress"/);
@@ -1108,7 +1108,7 @@ test('auction uses a full overlay with bid progress and an asset card', () => {
 });
 
 test('auction modal lives outside the game stacking context so history cannot overlap it', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
   const gameEnd = html.indexOf('</main>');
   const auctionStart = html.indexOf('id="auction-panel"');
@@ -1119,7 +1119,7 @@ test('auction modal lives outside the game stacking context so history cannot ov
 });
 
 test('event card reveals include a local close button', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
   assert.match(html, /id="card-draw-close"/);
@@ -1130,7 +1130,7 @@ test('event card reveals include a local close button', () => {
 });
 
 test('site footer states that the basketball universe is independent and fictional', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
 
   assert.match(html, /class="site-legal"/);
@@ -1143,7 +1143,7 @@ test('site footer states that the basketball universe is independent and fiction
 });
 
 test('site loads the owner AdSense account and links a complete privacy notice', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const privacy = fs.readFileSync(path.join(projectRoot, 'public/privacy.html'), 'utf8');
 
   assert.match(html, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-6603520082677971/);
@@ -1158,12 +1158,12 @@ test('site loads the owner AdSense account and links a complete privacy notice',
 });
 
 test('homepage exposes the AdSense account meta verification tag', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   assert.match(html, /<meta name="google-adsense-account" content="ca-pub-6603520082677971"\s*\/>/);
 });
 
 test('homepage shows a resilient public arena attendance counter', () => {
-  const html = fs.readFileSync(path.join(projectRoot, 'public/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(projectRoot, 'public/basketball.html'), 'utf8');
   const script = fs.readFileSync(path.join(projectRoot, 'public/app.js'), 'utf8');
   const css = fs.readFileSync(path.join(projectRoot, 'public/styles.css'), 'utf8');
 

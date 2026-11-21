@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071a2b" />
+    <meta name="google-adsense-account" content="ca-pub-6603520082677971" />
+    <title>Basketball Empire</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6603520082677971" crossorigin="anonymous"></script>
+    <script>
+      if (window.location.protocol === 'file:') {
+        window.location.replace(`https://macpro.tail86c614.ts.net/${window.location.search}${window.location.hash}`);
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Nunito+Sans:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=20261006h" />
+  <link rel="stylesheet" href="/hoopire-nav.css?v=20261121"><script defer src="/hoopire-nav.js?v=20261121"></script></head>
+  <body data-hp-game="basketball"><nav class="hp-nav" aria-label="Hoopire games"><a class="hp-logo" href="/">HOOPIRE<span>ARCADE</span></a><div class="hp-links"><a data-hp-link="odyssey" href="/">Football Odyssey <span class="hp-featured">FEATURED</span></a><a data-hp-link="bubble" href="/bubble-court/index.html">Bubble Court</a><a data-hp-link="buzzer" href="/basketball.html?mode=buzzer-beater">Buzzer Beater</a><a data-hp-link="dynasty" href="/basketball.html?mode=dynasty-circuit">Dynasty Circuit</a></div></nav>
+    <div class="arena-shell">
+      <header class="topbar">
+        <a class="brand" id="brand-home" href="#" aria-label="Basketball Empire home">
+          <svg class="brand-ball" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="21"></circle>
+            <path d="M4 20c10 1 17 8 20 24M44 28c-10-1-17-8-20-24M6 34c11-8 25-12 37-10M5 15c12 2 26-2 36-9"></path>
+          </svg>
+          <span><strong>BASKETBALL</strong><em>EMPIRE</em></span>
+        </a>
+        <div class="match-meta">
+          <span class="live-dot"></span>
+          <span>ROOM <strong id="header-room-code">—</strong></span>
+          <span class="quarter" id="header-game-status">WAITING FOR TIP-OFF</span>
+        </div>
+        <button class="icon-button" type="button" aria-label="Open game menu">•••</button>
+      </header>
+
+      <section class="mode-screen" id="mode-screen" aria-labelledby="mode-title">
+        <div class="mode-hero">
+          <span class="eyebrow">BASKETBALL EMPIRE ARCADE</span>
+          <h1 id="mode-title">PICK YOUR<br /><em>GAME MODE.</em></h1>
+          <p>One basketball universe. Different ways to build your legend. Choose a mode and bring your friends to the court.</p>
+          <div class="mode-stat-line"><span><b>4</b> MAX PLAYERS</span><span><b>3</b> LIVE MODES</span></div>
+        </div>
+        <div class="mode-grid" aria-label="Game modes">
+          <button class="mode-card is-playable" type="button" data-game-mode="dynasty-circuit">
+            <span class="mode-status">PLAY NOW</span>
+            <span class="mode-board-art" aria-hidden="true"><i></i><i></i><i></i><i></i><b>BE</b><i></i><i></i><i></i><i></i></span>
+            <span class="mode-copy"><small>FRANCHISE BOARD GAME</small><strong>DYNASTY CIRCUIT</strong><span>Buy teams, recruit stars, trade assets, and outscore your rivals.</span></span>
+            <span class="mode-enter">ENTER MODE <b>→</b></span>
+          </button>
+          <button class="mode-card is-playable is-buzzer" type="button" data-game-mode="buzzer-beater">
+            <span class="mode-status">PLAY NOW</span>
+            <span class="mode-shot-art" aria-hidden="true"><i></i></span>
+            <span class="mode-copy"><small>60-SECOND SKILL CHALLENGE</small><strong>BUZZER BEATER</strong><span>Keep tapping to guide the ball through the hoop.</span></span>
+            <span class="mode-enter">TAKE THE SHOT <b>→</b></span>
+          </button>
+          <a class="mode-card is-playable is-bubble" href="/bubble-court/index.html">
+            <span class="mode-status">3D STREET CHALLENGE · NEW</span>
+            <span class="mode-shot-art" aria-hidden="true"><i></i></span>
+            <span class="mode-copy"><small>BUBBLE SHOOTER × STREET BASKETBALL</small><strong>BUBBLE COURT</strong><span>Pop bubbles and slam in 3D. Land 3 dunks in 30 shots, chase a three-star run, and challenge a friend.</span></span>
+            <span class="mode-enter">POP &amp; DUNK <b>→</b></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="lobby-screen is-hidden" id="lobby-screen" aria-labelledby="lobby-title">
+        <button class="back-to-modes" id="back-to-modes" type="button">← ALL GAME MODES</button>
+        <div class="lobby-hero">
+          <span class="eyebrow">DYNASTY CIRCUIT · BUILD YOUR LEGACY</span>
+          <h1 id="lobby-title">OWN THE COURT.<br /><em>RULE THE LEAGUE.</em></h1>
+          <p>Create a private room, invite up to three friends, and turn fictional teams into a basketball empire.</p>
+          <div class="lobby-feature-row" aria-label="Game features">
+            <span>2–4 Players</span><span>Live Turns</span><span>5-Second Auctions</span>
+          </div>
+        </div>
+
+        <div class="lobby-card" id="entry-panel">
+          <div class="lobby-tabs" role="tablist" aria-label="Room options">
+            <button class="is-active" id="create-tab" type="button" role="tab">Create room</button>
+            <button id="join-tab" type="button" role="tab">Join room</button>
+          </div>
+          <button class="rulebook-launch quick-guide-launch" id="open-quick-guide-button" type="button"><span aria-hidden="true">▶</span><strong>HOW TO PLAY · 60 SEC</strong><small>Five quick plays before tip-off</small></button>
+          <button class="rulebook-text-link" id="open-rulebook-button" type="button">Or read the full Player Rulebook →</button>
+          <form id="create-room-form">
+            <label for="player-name">Your player name</label>
+            <input id="player-name" name="name" maxlength="32" autocomplete="name" placeholder="e.g. Aaron Wang" required />
+            <button class="lobby-primary" type="submit">CREATE MY COURT</button>
+          </form>
+          <form class="is-hidden" id="join-room-form">
+            <label for="join-player-name">Your player name</label>
+            <input id="join-player-name" name="name" maxlength="32" autocomplete="name" placeholder="e.g. Maya Chen" required />
+            <label for="room-code">Room code</label>
+            <input id="room-code" name="roomCode" maxlength="6" autocomplete="off" placeholder="DUNK42" required />
+            <button class="lobby-primary" type="submit">JOIN THE GAME</button>
+          </form>
+          <p class="form-status" id="form-status" role="status"></p>
+        </div>
+
+        <div class="room-lobby is-hidden" id="room-lobby">
+          <div class="room-code-block"><span>YOUR ROOM</span><strong id="lobby-room-code">—</strong></div>
+          <button class="share-room-button" id="share-room-button" type="button">COPY INVITE LINK</button>
+          <p>Everyone enters their own name. The host starts when all players are ready.</p>
+          <div class="lobby-player-list" id="lobby-player-list"></div>
+          <label class="match-duration-control" for="match-duration"><span>HOST GAME LENGTH</span><select id="match-duration"><option value="3">3 minutes · Sprint</option><option value="5">5 minutes · Quick</option><option value="10" selected>10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="unlimited">Unlimited</option></select><small id="match-duration-note">The host chooses before starting.</small></label>
+          <div class="lobby-controls">
+            <button id="ready-button" type="button">I'M READY</button>
+            <button class="lobby-primary" id="start-button" type="button" disabled>START MATCH</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="buzzer-screen is-hidden" id="buzzer-beater-screen" aria-labelledby="buzzer-title">
+        <header class="buzzer-header">
+          <button class="back-to-modes" id="buzzer-back-to-modes" type="button">← ALL GAME MODES</button>
+          <div>
+            <span class="eyebrow">SIMPLE SHOOTING CHALLENGE</span>
+            <h1 id="buzzer-title">BUZZER <em>BEATER</em></h1>
+          </div>
+          <p>Each tap bumps the ball upward. Keep tapping to guide it through 4 baskets in 60 seconds.</p>
+        </header>
+
+        <div class="buzzer-arena">
+          <aside class="buzzer-hud" aria-label="Buzzer Beater scoreboard">
+            <div class="buzzer-clock-panel"><small>GAME CLOCK</small><strong id="buzzer-clock">60.0</strong><span>SECONDS</span></div>
+            <div class="buzzer-score-panel"><small>LEVEL</small><strong id="buzzer-level">1</strong><span id="buzzer-goal">0 / 4 MADE</span></div>
+            <div class="buzzer-score-panel"><small>SCORE</small><strong id="buzzer-score">0</strong><span>POINTS</span></div>
+            <div class="buzzer-stat-grid">
+              <div><small>MAKES</small><strong id="buzzer-makes">0</strong></div>
+              <div><small>SHOTS</small><strong id="buzzer-shots">0</strong></div>
+              <div><small>STREAK</small><strong id="buzzer-streak">0</strong></div>
+              <div><small>BEST</small><strong id="buzzer-best">0</strong></div>
+            </div>
+            <div class="buzzer-scoring-key" aria-label="Scoring rules"><span><b>+1</b> NORMAL</span><span><b>+2</b> BANK</span><span><b>+3</b> SWISH</span></div>
+            <p><b>HOW TO PLAY</b> Each tap gives the ball one upward boost. Keep tapping before gravity pulls it down.</p>
+            <button class="buzzer-how-to-play" id="buzzer-how-to-play" type="button"><span aria-hidden="true">▶</span> WATCH HOW TO PLAY</button>
+            <section class="buzzer-leaderboard" id="buzzer-leaderboard" aria-labelledby="buzzer-leaderboard-title">
+              <div><small>ALL-TIME</small><strong id="buzzer-leaderboard-title">TOP 5</strong></div>
+              <ol id="buzzer-leaderboard-list"><li><span>Loading…</span><b>—</b></li></ol>
+            </section>
+          </aside>
+
+          <div class="buzzer-court-shell">
+            <canvas class="buzzer-court" id="buzzer-court" width="720" height="960" aria-label="Repeated-tap side-view basketball court"></canvas>
+            <div class="buzzer-callout" id="buzzer-callout" aria-live="assertive">READY?</div>
+            <div class="buzzer-start-overlay" id="buzzer-start-overlay">
+              <section class="buzzer-tutorial" id="buzzer-tutorial" role="dialog" aria-modal="true" aria-labelledby="buzzer-tutorial-title">
+                <small>LEVEL 1 · MAKE 4 SHOTS IN 60 SECONDS · TAP TO FLY</small>
+                <span class="buzzer-next-level-note">NEXT: LEVEL 2 · MOVING RIM</span>
+                <h2 id="buzzer-tutorial-title">HOW TO <em>PLAY</em></h2>
+                <div class="buzzer-shot-demo" aria-label="Animated video: tap repeatedly to lift the ball into the side basket">
+                  <div class="buzzer-tutorial-hoop is-side" aria-hidden="true"><span class="buzzer-demo-board"></span><span class="buzzer-demo-rim"></span><span class="buzzer-tutorial-net"></span></div>
+                  <span class="buzzer-demo-arc" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span class="buzzer-demo-ball-shadow" aria-hidden="true"></span>
+                  <span class="buzzer-demo-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span class="buzzer-demo-ball-pulse" aria-hidden="true"></span>
+                  <span class="buzzer-demo-ball" aria-hidden="true"></span>
+                  <span class="buzzer-demo-hand" aria-hidden="true">☝</span>
+                  <span class="buzzer-demo-tap-ripple" aria-hidden="true"></span>
+                  <span class="buzzer-demo-tap-button" aria-hidden="true"><b>TAP</b><span>PRESS AGAIN</span></span>
+                  <span class="buzzer-tutorial-caption phase-one" aria-hidden="true"><b>1</b> PRESS → RISE</span>
+                  <span class="buzzer-tutorial-caption phase-two" aria-hidden="true"><b>2</b> RELEASE → FALL</span>
+                  <span class="buzzer-tutorial-caption phase-three" aria-hidden="true"><b>3</b> PRESS AGAIN</span>
+                  <span class="buzzer-tutorial-progress" aria-hidden="true"></span>
+                </div>
+                <div class="buzzer-demo-steps"><span><b>1</b> PRESS</span><span><b>2</b> WATCH IT FALL</span><span><b>3</b> PRESS AGAIN</span></div>
+                <div class="buzzer-tutorial-actions"><button class="is-secondary" id="buzzer-tutorial-replay" type="button">↻ REPLAY VIDEO</button><button id="buzzer-start" type="button">START LEVEL 1</button></div>
+              </section>
+            </div>
+            <section class="buzzer-result is-hidden" id="buzzer-result" aria-live="polite">
+              <span id="buzzer-result-kicker">FINAL HORN</span>
+              <h2 id="buzzer-result-score">0 PTS</h2>
+              <p id="buzzer-result-summary">0 makes from 0 shots</p>
+              <div><span>ACCURACY <b id="buzzer-accuracy">0%</b></span><span>BEST STREAK <b id="buzzer-result-streak">0</b></span><span>HIGH SCORE <b id="buzzer-high-score">0</b></span></div>
+              <button id="buzzer-play-again" type="button">PLAY AGAIN</button>
+            </section>
+            <section class="buzzer-record-dialog is-hidden" id="buzzer-record-dialog" role="dialog" aria-modal="true" aria-labelledby="buzzer-record-title">
+              <small>YOU MADE THE TOP 5</small>
+              <h2 id="buzzer-record-title">SAVE YOUR SCORE?</h2>
+              <p>Save a nickname, or join the leaderboard as Anonymous.</p>
+              <label for="buzzer-nickname">NICKNAME <span>16 characters max</span></label>
+              <input id="buzzer-nickname" maxlength="16" autocomplete="nickname" placeholder="Your nickname" />
+              <p class="buzzer-record-status" id="buzzer-record-status" role="status"></p>
+              <div>
+                <button id="buzzer-save-nickname" type="button">SAVE MY NICKNAME</button>
+                <button class="is-secondary" id="buzzer-save-anonymous" type="button">STAY ANONYMOUS</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <main class="game-stage is-hidden" id="game-stage">
+        <button class="game-how-to-play" id="game-how-to-play" type="button"><span>?</span> HOW TO PLAY</button>
+        <section class="player-rail" id="player-rail" aria-label="Players"></section>
+        <div id="balance-change-layer" class="balance-change-layer" aria-live="polite"></div>
+        <aside class="trade-offer-alert" id="trade-offer-alert" role="status" aria-live="assertive" aria-atomic="true">
+          <span class="trade-alert-icon" aria-hidden="true">⇄</span>
+          <div><small>NEW TRADE OFFER</small><strong id="trade-alert-title">A rival wants to deal</strong><p id="trade-alert-summary">Open the Trade Desk to review it.</p></div>
+          <button id="trade-alert-open" type="button">REVIEW</button>
+          <button class="trade-alert-close" id="trade-alert-close" type="button" aria-label="Dismiss trade offer notification">×</button>
+        </aside>
+
+        <p class="board-scroll-hint"><span aria-hidden="true">↔</span> Swipe the court to explore all 40 spaces</p>
+        <section class="board-wrap" aria-label="Basketball Empire board" tabindex="0">
+          <div class="board" id="board">
+            <section class="court-center" id="court-center" aria-label="Current turn">
+              <div class="court-texture" aria-hidden="true"></div>
+              <div class="court-lines" aria-hidden="true">
+                <span class="center-circle"></span>
+                <span class="three-point-line left"></span>
+                <span class="three-point-line right"></span>
+                <span class="paint left"></span>
+                <span class="paint right"></span>
+              </div>
+
+              <div class="turn-banner">
+                <span class="eyebrow">ON THE CLOCK</span>
+                <div class="turn-player" id="turn-player"><span class="mini-avatar">AW</span> Waiting</div>
+                <div class="shot-clock" aria-label="10 minutes remaining"><strong id="timer">10:00</strong><small>GAME</small></div>
+              </div>
+
+              <div class="possession">
+                <div class="dice-tray" aria-live="polite">
+                  <canvas class="dice-webgl" id="dice-webgl" aria-hidden="true"></canvas>
+                  <div class="die" id="die-one" aria-label="Die showing one"></div>
+                  <div class="die is-accent" id="die-two" aria-label="Die showing one"></div>
+                </div>
+                <div class="roll-total"><span>MOVE</span><strong id="roll-total">8</strong><span>SPACES</span></div>
+                <button class="roll-button" id="roll-button" type="button" aria-label="Roll the dice">
+                  <span class="dice-button-icon" aria-hidden="true">⚄</span>
+                  ROLL DICE
+                </button>
+                <div class="decision-panel is-hidden" id="decision-panel">
+                  <strong id="decision-title">Sign this team?</strong>
+                  <span id="decision-cost">0 PTS</span>
+                  <div>
+                    <button id="sign-team-button" type="button">SIGN TEAM</button>
+                    <button id="decline-team-button" type="button">PASS</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="activity-panel court-history">
+                <div class="activity-heading">
+                  <span>FULL GAME HISTORY</span>
+                  <button type="button" id="mute-feed">Sound on</button>
+                </div>
+                <ol class="activity-feed" id="activity-feed" aria-live="polite">
+                  <li class="is-new"><span class="feed-icon orange">BE</span><span><strong>Basketball Empire</strong> Waiting for tip-off.</span></li>
+                </ol>
+              </div>
+
+              <div class="payment-callout" id="payment-callout" role="status" aria-live="assertive"></div>
+              <div class="card-draw-overlay" id="card-draw-overlay" role="status" aria-live="assertive" aria-hidden="true">
+                <article class="drawn-card">
+                  <button class="drawn-card-close" id="card-draw-close" type="button" aria-label="Close event card">×</button>
+                  <span id="drawn-card-deck">TEAM OPERATIONS</span>
+                  <strong id="drawn-card-title">SPONSORSHIP DEAL</strong>
+                  <p id="drawn-card-description"></p>
+                  <b id="drawn-card-effect">+100 PTS</b>
+                </article>
+              </div>
+
+            </section>
+          </div>
+        </section>
+
+        <aside class="coach-panel" aria-label="Your team controls">
+          <div class="coach-heading">
+            <span class="eyebrow">MY FRANCHISE</span>
+            <strong id="franchise-summary">0 teams · 0 stars</strong>
+          </div>
+          <div class="stat-row">
+            <div><span>Cash</span><strong id="stat-cash">1,500</strong></div>
+            <div><span>Assets</span><strong id="stat-assets">0</strong></div>
+            <div><span>Lap</span><strong id="stat-lap">0/4</strong></div>
+          </div>
+          <div class="quick-actions">
+            <button type="button" data-office-tab="recruits"><span>★</span> Recruit</button>
+            <button type="button" data-office-tab="trade"><span>⇄</span> Trade</button>
+            <button type="button" data-office-tab="teams"><span>▣</span> My Teams</button>
+          </div>
+          <button class="bankrupt-button" id="bankrupt-button" type="button" disabled>DECLARE BANKRUPTCY</button>
+          <button class="end-game-button is-hidden" id="end-game-button" type="button">END GAME</button>
+          <button class="leave-game-button" id="leave-game-button" type="button">LEAVE GAME / NEW GAME</button>
+        </aside>
+      </main>
+
+      <footer class="site-legal" aria-label="Copyright and affiliation notice">
+        <div class="visitor-scoreboard" aria-label="Basketball Empire arena visits">
+          <span class="visitor-pulse" aria-hidden="true"></span>
+          <small>ARENA VISITS</small>
+          <strong id="visitor-count" aria-live="polite">—</strong>
+        </div>
+        <strong>© 2026 Basketball Empire. All rights reserved. · <a href="privacy.html">Privacy</a></strong>
+        <p>Basketball Empire is an independent fictional basketball game and is not affiliated with, endorsed by, or licensed by the NBA, NBPA, or any NBA team. All in-game teams, players, events, and results are fictional.</p>
+      </footer>
+
+    </div>
+
+    <section class="auction-panel is-hidden" id="auction-panel" aria-live="assertive">
+      <div class="auction-shell">
+        <header class="auction-title"><span>LIVE LEAGUE AUCTION</span><strong id="auction-space">TEAM NAME</strong><small id="auction-asset-type">TEAM ASSET</small></header>
+        <div class="auction-layout">
+          <section class="auction-bidding">
+            <span class="auction-kicker">CURRENT BID</span>
+            <div class="auction-score"><span id="auction-leader-avatar" class="auction-leader-avatar">BE</span><b id="auction-high-bid">0 PTS</b></div>
+            <p id="auction-leader">No bids yet — be the first!</p>
+            <div class="auction-timer-row"><span>Sold in <b id="auction-countdown">5.0s</b></span><span aria-hidden="true">⌛</span></div>
+            <div class="auction-progress-track"><i id="auction-progress"></i></div>
+            <span class="auction-kicker">PLACE YOUR BID</span>
+            <div class="auction-actions" aria-label="Auction bid controls">
+              <button type="button" data-bid-increment="2"><strong class="auction-next-bid">2 PTS</strong><small>+2</small></button>
+              <button type="button" data-bid-increment="50"><strong class="auction-next-bid">50 PTS</strong><small>+50</small></button>
+              <button type="button" data-bid-increment="100"><strong class="auction-next-bid">100 PTS</strong><small>+100</small></button>
+            </div>
+            <ol class="auction-bid-history" id="auction-bid-history"></ol>
+          </section>
+          <article class="auction-asset-card" id="auction-asset-card">
+            <div class="auction-asset-mark" id="auction-asset-mark">★</div>
+            <h3 id="auction-card-name">TEAM NAME</h3>
+            <div class="auction-revenue-list" id="auction-asset-revenue"></div>
+            <footer><span>PRICE <b id="auction-asset-price">0 PTS</b></span><span>MORTGAGE <b id="auction-asset-mortgage">0 PTS</b></span></footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="quick-guide-dialog" id="quick-guide-dialog" aria-labelledby="quick-guide-title">
+      <button class="card-close" id="quick-guide-close" type="button" aria-label="Close quick start guide">×</button>
+      <header class="quick-guide-header">
+        <div><span class="eyebrow">BASKETBALL EMPIRE · QUICK START</span><h2 id="quick-guide-title">LEARN THE GAME IN 60 SECONDS</h2></div>
+        <span class="quick-guide-clock"><b>00:</b><strong id="quick-guide-seconds">60</strong></span>
+      </header>
+      <div class="quick-guide-progress" id="quick-guide-progress" aria-label="Guide progress">
+        <button class="is-active" type="button" data-guide-step="0" aria-label="Step 1"></button><button type="button" data-guide-step="1" aria-label="Step 2"></button><button type="button" data-guide-step="2" aria-label="Step 3"></button><button type="button" data-guide-step="3" aria-label="Step 4"></button><button type="button" data-guide-step="4" aria-label="Step 5"></button>
+      </div>
+      <div class="quick-guide-stage">
+        <article class="quick-guide-slide is-active" data-guide-slide="0">
+          <div class="quick-guide-visual guide-scoreboard" aria-hidden="true"><span>10:00</span><b>1,500</b><small>PTS</small><i>🏆</i></div>
+          <div class="quick-guide-copy"><span>PLAY 01</span><h3>WIN THE CLOCK</h3><p>Build your basketball empire before time expires. When the game clock hits zero, the active player with the most available <strong>PTS</strong> becomes Champion.</p><em>Assets help you earn—but only available PTS decide the winner.</em></div>
+        </article>
+        <article class="quick-guide-slide" data-guide-slide="1" hidden>
+          <div class="quick-guide-visual guide-dice" aria-hidden="true"><i>⚄</i><i>⚂</i><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+          <div class="quick-guide-copy"><span>PLAY 02</span><h3>ROLL &amp; MOVE</h3><p>On your turn, roll two dice. Your piece travels clockwise, one block at a time, then resolves the block where it lands.</p><em>Roll doubles? You get another roll after resolving the block.</em></div>
+        </article>
+        <article class="quick-guide-slide" data-guide-slide="2" hidden>
+          <div class="quick-guide-visual guide-assets" aria-hidden="true"><span>TEAM<br><b>240</b></span><span>ROUTE<br><b>200</b></span><span>LAB<br><b>150</b></span><i>+PTS</i></div>
+          <div class="quick-guide-copy"><span>PLAY 03</span><h3>BUILD YOUR EMPIRE</h3><p>Land on an unsigned Team, Route, Offense Lab, or Defense Lab to buy it. Rivals who land there pay you the displayed landing fee.</p><em>Complete a color division to unlock star recruiting.</em></div>
+        </article>
+        <article class="quick-guide-slide" data-guide-slide="3" hidden>
+          <div class="quick-guide-visual guide-trade" aria-hidden="true"><span>YOU</span><b>⇄</b><span>RIVAL</span><i>★</i><i>★</i><i>★</i></div>
+          <div class="quick-guide-copy"><span>PLAY 04</span><h3>RECRUIT &amp; TRADE</h3><p>Own a full division to recruit star players and raise landing fees. Use the Trade Desk to exchange PTS and eligible assets with another player.</p><em>A rival must accept your offer before anything moves.</em></div>
+        </article>
+        <article class="quick-guide-slide" data-guide-slide="4" hidden>
+          <div class="quick-guide-visual guide-auction" aria-hidden="true"><small>LIVE BID</small><strong>352</strong><span>+2</span><span>+50</span><span>+100</span><b>05</b></div>
+          <div class="quick-guide-copy"><span>PLAY 05</span><h3>PAY OR BID</h3><p>Land on a rival’s asset and you pay its owner. Pass on an unsigned asset and a five-second auction opens for every active player.</p><em>Every valid bid restarts the five-second countdown.</em></div>
+          <div class="quick-guide-room-actions"><button id="quick-guide-create" type="button">CREATE ROOM</button><button id="quick-guide-join" type="button">JOIN ROOM</button></div>
+        </article>
+      </div>
+      <footer class="quick-guide-footer">
+        <label><input id="quick-guide-dont-show" type="checkbox" /> Don't show automatically again</label>
+        <div><button id="quick-guide-skip" type="button">SKIP</button><button id="quick-guide-back" type="button">← BACK</button><button class="card-primary" id="quick-guide-next" type="button">NEXT PLAY →</button></div>
+      </footer>
+      <button class="quick-guide-rulebook" id="quick-guide-rulebook" type="button">Need every detail? Open the full Player Rulebook</button>
+    </dialog>
+
+    <dialog class="rulebook-dialog" id="rulebook-dialog" aria-labelledby="rulebook-title">
+      <button class="card-close" id="rulebook-close" type="button" aria-label="Close rulebook">×</button>
+      <header class="rulebook-heading">
+        <span class="eyebrow">BASKETBALL EMPIRE</span>
+        <h2 id="rulebook-title">PLAYER RULEBOOK</h2>
+        <p>Build your franchise, outplay your rivals, and finish with the most PTS.</p>
+        <div class="rulebook-facts"><span>2–4 PLAYERS</span><span>HOST-SELECTED LENGTH</span><span>18-SECOND TURNS</span></div>
+      </header>
+      <div class="rulebook-content">
+        <section><b>01</b><div><h3>GET READY</h3><p>Create or join a room, choose your name and avatar, then press Ready. Every player begins on Tip-Off with <strong>1,500 PTS</strong>. The host starts when at least two players are ready.</p></div></section>
+        <section><b>02</b><div><h3>TAKE YOUR TURN</h3><p>Roll two dice and move clockwise one block at a time. Resolve the block where you stop, then end your turn. If both dice match, you roll again. The turn clock is <strong>18 seconds</strong>.</p></div></section>
+        <section><b>03</b><div><h3>SIGN ASSETS</h3><p>Land on an unsigned Team, Route, Offense Lab, or Defense Lab to buy it for the displayed price. If another player owns it, pay that owner the displayed landing payment.</p></div></section>
+        <section><b>04</b><div><h3>5-SECOND AUCTION</h3><p>If the landing player passes on an available asset, every active player may bid. Use +2, +50, or +100. Every valid bid resets the clock to five seconds; the highest bidder wins and pays the bid.</p></div></section>
+        <section><b>05</b><div><h3>BUILD A DIVISION</h3><p>Own every Team in one color division to recruit named Star Players. Develop teams evenly. More recruits create larger landing payments; a fully developed team becomes a Championship Lineup.</p></div></section>
+        <section><b>06</b><div><h3>SPECIAL BLOCKS</h3><p><strong>Team Ops</strong> and <strong>Game Time</strong> draw event cards. Routes earn more as you own more of them. Labs charge dice-based payments. Click any special block to read its exact rule.</p></div></section>
+        <section><b>07</b><div><h3>TRADE</h3><p>Open the Trade Desk, choose an active rival, and offer PTS, undeveloped assets, or both. The receiving player must accept before anything moves. Mortgaged and developed assets cannot be traded.</p></div></section>
+        <section><b>08</b><div><h3>TIP-OFF &amp; BANKRUPTCY</h3><p>Passing Tip-Off earns 200 PTS; landing exactly on it earns 300 PTS. At 0 PTS, mortgage eligible undeveloped assets. If none remain, press <strong>Declare Bankruptcy</strong>; your assets return to the bank and you leave the match.</p></div></section>
+        <section><b>09</b><div><h3>MOST PTS WINS</h3><p>The host chooses 10, 15, 20 minutes, or Unlimited before tip-off. When a timed match ends—or the host ends any match—the active player with the most available PTS is Champion. Purchased assets are <strong>not</strong> added to the final score.</p></div></section>
+      </div>
+      <button class="card-primary rulebook-done" id="rulebook-done" type="button">READY FOR TIP-OFF</button>
+    </dialog>
+
+    <dialog class="team-card-dialog" id="team-card-dialog" aria-labelledby="card-team-name">
+      <button class="card-close" id="card-close" type="button" aria-label="Close team card">×</button>
+      <div class="card-topline"><span>OFFICIAL TEAM CARD</span><span id="card-division">ROOKIE DIVISION</span></div>
+      <div class="card-hero">
+        <span class="card-logo" id="card-logo-wrap">
+          <svg id="card-logo" aria-hidden="true"><use href=""></use></svg>
+        </span>
+        <div>
+          <span class="eyebrow">BASKETBALL EMPIRE</span>
+          <h2 id="card-team-name">Team name</h2>
+        </div>
+      </div>
+      <div class="card-costs">
+        <div><span>BUY TEAM</span><strong id="card-buy-cost">0</strong><small>PTS</small></div>
+        <div><span>SELL VALUE</span><strong id="card-sell-value">0</strong><small>PTS</small></div>
+        <div><span>RECRUIT STAR</span><strong id="card-recruit-cost">0</strong><small>PTS</small></div>
+      </div>
+      <section class="card-roster-details">
+        <div><span>LANDING PAYMENT</span><strong id="card-landing-payment">0 PTS</strong></div>
+        <div><span>RECRUITED PLAYERS</span><div id="card-recruited-players">No star players recruited.</div></div>
+      </section>
+      <p class="card-note">Complete the full color division before recruiting Star Players.</p>
+      <div class="card-action-row" id="owned-team-actions">
+        <button id="recruit-star-button" type="button">★ RECRUIT</button>
+        <button id="mortgage-team-button" type="button">MORTGAGE</button>
+      </div>
+      <button class="card-primary" id="card-primary" type="button">CLOSE CARD</button>
+    </dialog>
+
+    <dialog class="front-office-dialog" id="front-office-dialog" aria-labelledby="front-office-title">
+      <button class="card-close" id="front-office-close" type="button" aria-label="Close front office">×</button>
+      <div class="office-heading">
+        <span class="eyebrow">BASKETBALL OPERATIONS</span>
+        <h2 id="front-office-title">FRONT OFFICE</h2>
+        <p>Scout stars, plan a trade, and manage your franchise.</p>
+      </div>
+      <div class="office-tabs" role="tablist" aria-label="Front office sections">
+        <button type="button" role="tab" data-office-tab="recruits">★ RECRUITS</button>
+        <button type="button" role="tab" data-office-tab="trade">⇄ TRADE</button>
+        <button type="button" role="tab" data-office-tab="teams">▣ MY TEAMS</button>
+      </div>
+      <section class="front-office-content" id="front-office-content" aria-live="polite"></section>
+    </dialog>
+
+    <dialog class="trade-dialog" id="trade-dialog" aria-labelledby="trade-dialog-title">
+      <button class="card-close" id="trade-close" type="button" aria-label="Close trade">×</button>
+      <div class="office-heading trade-dialog-heading">
+        <span class="eyebrow">LEAGUE TRADE DESK</span>
+        <h2 id="trade-dialog-title">CREATE A TRADE</h2>
+        <p id="trade-dialog-subtitle">Select a player to trade with.</p>
+      </div>
+      <form id="trade-form"><div id="trade-dialog-content" class="trade-dialog-content"></div></form>
+    </dialog>
+
+    <dialog class="space-guide-dialog" id="space-guide-dialog" aria-labelledby="space-guide-name">
+      <button class="card-close" id="space-guide-close" type="button" aria-label="Close space guide">×</button>
+      <span class="space-guide-icon" id="space-guide-icon" aria-hidden="true">!</span>
+      <span class="eyebrow" id="space-guide-type">GAME GUIDE</span>
+      <h2 id="space-guide-name">SPECIAL SPACE</h2>
+      <p id="space-guide-description"></p>
+      <div class="space-guide-rule" id="space-guide-rule"></div>
+      <div class="space-guide-costs" id="space-guide-costs"></div>
+      <button class="card-primary" id="space-guide-done" type="button">GOT IT</button>
+    </dialog>
+
+    <script src="buzzer-beater-engine.js?v=20261006i"></script>
+    <script src="buzzer-beater.js?v=20261006h"></script>
+    <script>
+      if (window.location.protocol !== 'file:') {
+        const gameScript = document.createElement('script');
+        gameScript.src = 'app.js?v=20261005c';
+        gameScript.addEventListener('load', () => { window.hoopireArcadeReady = true; window.dispatchEvent(new Event('hoopire:arcade-ready')); }, { once: true });
+        document.body.append(gameScript);
+      }
+    </script>
+    <script type="module" src="dice-3d.js?v=20261002v"></script>
+  </body>
+</html>

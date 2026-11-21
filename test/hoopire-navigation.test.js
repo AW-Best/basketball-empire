@@ -1,0 +1,8 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const read=p=>fs.readFileSync(path.join(__dirname,'../public',p),'utf8');
+test('Hoopire homepage features the English football odyssey and all prior games',()=>{const html=read('index.html');assert.match(html,/lang="en"/);assert.match(html,/id="planet-scene"/);assert.match(html,/data-hp-game="odyssey"/);for(const path of ['/bubble-court/index.html','/basketball.html?mode=buzzer-beater','/basketball.html?mode=dynasty-circuit'])assert.ok(html.includes('href="'+path+'"'));assert.match(html,/\/touchline-odyssey\/app.js/);assert.match(html,/location.replace\("\/basketball.html"\+location.search/);});
+test('old basketball modes and bubble gameplay keep working entry points with return navigation',()=>{const old=read('basketball.html');assert.match(old,/data-game-mode="dynasty-circuit"/);assert.match(old,/data-game-mode="buzzer-beater"/);assert.match(old,/id="create-room-form"/);for(const page of ['basketball.html','bubble-court/index.html','touchline-odyssey/index.html']){const html=read(page);assert.match(html,/aria-label="Hoopire games"/);assert.ok(html.includes('href="/"'));}assert.match(read('hoopire-nav.js'),/!params.has\('room'\)/);});
+test('all quiz modules are packaged under a dedicated path without replacing legacy JS',()=>{for(const file of ['app.js','game.js','expedition.js','space-scene.js','style.css'])assert.ok(read('touchline-odyssey/'+file).length>0);assert.match(read('app.js'),/openDynastyCircuit/);assert.match(read('touchline-odyssey/expedition.js'),/perPlanet:5,target:25/);});

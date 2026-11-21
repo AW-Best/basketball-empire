@@ -104,3 +104,7 @@ The current English multiplayer game is [Bubble Court Duel](https://hoopire.com/
 Run `npm run dev:duel` and open `http://localhost:8780/bubble-court/duel/`. Run `npm run test:duel` for the duel and motion regression suite. The older single-player game remains separate.
 
 See [the source map](docs/bubble-court-code-map.md) for module ownership, motion snapshot isolation, local phone testing, known legacy test limitations and the curated production release procedure. Git push does not deploy Hoopire.
+
+## Hoopire game navigation (2026-11-21)
+
+The homepage now features Football Odyssey, an English football quiz with an animated space backdrop. Five correct answers reach the next planet. Quiz modules live under `public/touchline-odyssey/` and do not replace the basketball engine. `/basketball.html?mode=buzzer-beater` and `/basketball.html?mode=dynasty-circuit` open the preserved games; Bubble Court retains `/bubble-court/index.html`. Shared navigation links all four games. Existing `/?room=CODE` invites redirect to the basketball entry with the query intact. Current Worker APIs, Durable Objects, custom domain, AdSense verification files and privacy page remain in place.

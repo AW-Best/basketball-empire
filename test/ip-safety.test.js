@@ -7,7 +7,7 @@ const path = require('node:path');
 
 const projectRoot = path.resolve(__dirname, '..');
 const activeFiles = [
-  'public/index.html',
+  'public/basketball.html',
   'public/app.js',
   'public/assets/team-logos.svg',
   'src/game.js',

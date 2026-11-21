@@ -708,3 +708,11 @@
 
 - [x] Batch 3 `f0e640c`: English online duel/solo/consent rematches; isolated 233/233 duel + 10/10 deployment tests, build dry-run passed.
 - [x] Batch 4: rules/source map/history/evidence curated; unrelated AdSense report excluded. Full suite 488/489; original HEAD reproduces the same legacy 3D failure.
+
+## Sprint 046 — Football Odyssey flagship (2026-11-21)
+- Root homepage now features the English Football Odyssey game.
+- Four-game navigation preserves Bubble Court, Buzzer Beater and Dynasty Circuit.
+- Old room invites redirect to preserved basketball.html with room code intact.
+- Reuse existing Cloudflare Worker and custom domain; backend unchanged.
+- Validation: 493/494 existing checks pass; only known legacy athlete palm/rim failure remains. Focused navigation/UI checks 107/107 pass; browser navigation and mobile checks pass.
+- See docs/sprints/sprint-046-football-odyssey.md.
