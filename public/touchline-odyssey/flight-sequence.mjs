@@ -19,9 +19,10 @@ export function createFlightSequence({onPhase=()=>{},setTimer=setTimeout,clearTi
    flight={id,payload,promise,resolve,handles:[]};
    onPhase('launch',payload);
    const reduced=payload.reducedMotion===true;
-   const times=reduced?[0,100,180]:payload.arrival?[280,2100,3200]:[240,1500,2450];
-   for(const [delay,phase] of [[times[0],'travel'],[times[1],'reveal']]){
-    flight.handles.push(setTimer(()=>{if(flight?.id===id)onPhase(phase,payload);},delay));
+   const times=reduced?[0,100,180]:payload.earthLaunch?[350,4700,9000]:payload.arrival?[280,2100,6500]:[240,1500,2450];
+   const stages=[[times[0],'travel'],...(payload.earthLaunch&&!reduced?[[1700,'atmosphere'],[3200,'space']]:[]),[times[1],'reveal']];
+   for(const [delay,phase] of stages){
+   flight.handles.push(setTimer(()=>{if(flight?.id===id)onPhase(phase,payload);},delay));
    }
    flight.handles.push(setTimer(()=>{if(flight?.id===id)settle('complete');},times[2]));
    return promise;

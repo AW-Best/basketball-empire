@@ -1,4 +1,4 @@
-import {createRareUI} from './rare-ui.mjs?v=sky5';
+import {createRareUI} from './rare-ui.mjs?v=guide4';
 import {createScene} from './space-scene.js';
 import {topics,createGame,current,start,guess,skip,finish,remaining} from './game.js';
 import {PLANETS,RULES,shuffle,poolFor,createExpedition,currentQuestion,timeLeft,launch,tick,answerQuestion,useItem,depart,endExpedition,passportKey,readPassport,savePassport} from './expedition.js';

@@ -723,3 +723,8 @@ Sprint 046 deployed and verified: https://hoopire.com now features Football Odys
 - Added curated rare-answer voyages, cancellable flight scenes, Earth launch, atmosphere ascent, floating short prompts, scattered sky planets and distance/time telemetry.
 - Verified five-stop browser playthrough and Classic fallback; 507 release checks pass. Full suite retains the known unrelated athlete palm/rim failure.
 - Details: docs/sprints/sprint-047-open-sky-odyssey.md
+
+## 2026-11-22 — Planet introductions and simple tools
+- Added complete Earth departure phases and sourced planet introductions.
+- Simplified Rare Answers to one Hint and one Skip per voyage with contextual guidance and Used states.
+- 510 release checks pass; details: docs/sprints/sprint-048-planet-guide-and-tools.md.

@@ -1,0 +1,2 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');
+test('every destination has a concise, sourced introduction',async()=>{const {PLANET_GUIDE}=await import('../public/touchline-odyssey/planet-guide.mjs');for(const id of ['mercury','venus','mars','jupiter','saturn']){assert.ok(PLANET_GUIDE[id].fact.length>30);assert.ok(PLANET_GUIDE[id].fact.length<180);assert.match(PLANET_GUIDE[id].source,/^https:\/\/science.nasa.gov\//);}});
