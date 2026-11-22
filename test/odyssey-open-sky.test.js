@@ -1,0 +1,3 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');
+test('rare voyage renders an Earth launch landscape and distance HUD',()=>{const ui=fs.readFileSync('public/touchline-odyssey/rare-ui.mjs','utf8');assert.match(ui,/earth-horizon/);assert.match(ui,/journey-distance/);assert.match(ui,/journey-stage/);assert.match(ui,/sky-destinations/);});
+test('open sky presentation removes question frame and supports reduced motion',()=>{const css=fs.readFileSync('public/touchline-odyssey/style.css','utf8');assert.match(css,/EARTH TO DEEP SPACE/);assert.match(css,/\.rare-mode \.question-card[^{]*\{[^}]*background:transparent/);assert.match(css,/prefers-reduced-motion/);});

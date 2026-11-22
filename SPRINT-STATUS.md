@@ -718,3 +718,8 @@
 - See docs/sprints/sprint-046-football-odyssey.md.
 
 Sprint 046 deployed and verified: https://hoopire.com now features Football Odyssey. Cloudflare version 7133fa64-b9b0-44e2-8efe-7156ca45b46b; 12 production route/API checks passed. Browser confirmed live scoring and Buzzer navigation. Release evidence: docs/evidence/hoopire-odyssey-20261121/.
+
+## 2026-11-22 — Open-sky football voyage
+- Added curated rare-answer voyages, cancellable flight scenes, Earth launch, atmosphere ascent, floating short prompts, scattered sky planets and distance/time telemetry.
+- Verified five-stop browser playthrough and Classic fallback; 507 release checks pass. Full suite retains the known unrelated athlete palm/rim failure.
+- Details: docs/sprints/sprint-047-open-sky-odyssey.md
