@@ -2,7 +2,7 @@ import {PLANET_GUIDE} from './planet-guide.mjs';
 import {PLANETS} from './expedition.js';
 import {topics} from './game.js';
 import {createScene} from './space-scene.js';
-import {createFlightSequence} from './flight-sequence.mjs?v=guide1';
+import {createFlightSequence} from './flight-sequence.mjs?v=manual-skip1';
 import {RARITY,createRareVoyage,startRareClock,rareTime,tickRare,submitRare,completeRareFlight,rareItem,endRare,knowledgeRank} from './rare-voyage.mjs?v=guide3';
 const $=s=>document.querySelector(s);
 const title=id=>id==='mixed'?'Grand Tour':topics[id].title;
