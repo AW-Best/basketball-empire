@@ -18,6 +18,12 @@ export function createFlightSequence({onPhase=()=>{},setTimer=setTimeout,clearTi
    const id=++serial;let resolve;
    const promise=new Promise(done=>{resolve=done;});
    flight={id,payload,promise,resolve,handles:[]};
+   if(payload.returnHome){
+    onPhase('returning',payload);
+    for(const [delay,phase] of (payload.reducedMotion?[[0,'descending'],[100,'landed']]:[[2400,'descending'],[4800,'landed']]))flight.handles.push(setTimer(()=>{if(flight?.id===id)onPhase(phase,payload);},delay));
+    flight.handles.push(setTimer(()=>{if(flight?.id===id)settle('complete');},payload.reducedMotion?180:6000));
+    return promise;
+   }
    onPhase('launch',payload);
    const reduced=payload.reducedMotion===true;
    const times=reduced?[0,100]:payload.earthLaunch?[350,4700]:payload.arrival?[280,2100]:[240,1500];

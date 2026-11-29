@@ -728,3 +728,9 @@ Sprint 046 deployed and verified: https://hoopire.com now features Football Odys
 - Added complete Earth departure phases and sourced planet introductions.
 - Simplified Rare Answers to one Hint and one Skip per voyage with contextual guidance and Used states.
 - 510 release checks pass; details: docs/sprints/sprint-048-planet-guide-and-tools.md.
+
+## 2026-11-29 — Return home and voyage report
+- Added Go back home from questions and planet scenes, with cancellable Earth return animation and report on landing.
+- Added a responsive score card, planet timeline, formatted Copy report and native Share report with clipboard/manual fallback.
+- TDD: 24 Odyssey tests pass; full suite 517/518, with the known unrelated athlete palm/rim failure. Browser verified desktop and 390×844 phone flows, copied report and no overflow/errors.
+- Details: docs/sprints/sprint-050-return-home-and-report.md.

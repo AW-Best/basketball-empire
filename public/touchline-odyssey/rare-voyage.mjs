@@ -57,3 +57,11 @@ function nextPrompt(g){for(let attempts=0;attempts<g.deck.length;attempts++){con
 export function completeRareFlight(g,now){if(g.status!=='flying')return false;g.stamps.push(g.pending.planet.id);g.pending=null;g.options=null;g.assisted=false;if(g.correct>=PLANETS.length){g.status='finished';g.reason='complete';return true;}g.question=nextPrompt(g);if(!g.question){g.status='finished';g.reason='complete';return true;}g.deadline=now+g.frozen*1000;g.frozen=null;g.status='playing';return true;}
 export function rareItem(g,item,now){tickRare(g,now);if(g.status!=='playing'||!Object.hasOwn(g.inventory,item)||g.inventory[item]<=0)return false;if(item==='scan'){if(g.options)return false;g.options=[...g.question.answers].filter(a=>!g.used.has(a.id)).sort((a,b)=>RARITY[a.tier].points-RARITY[b.tier].points).slice(0,3).map(a=>a.name);g.assisted=true;}else if(item==='warp'){const old=g.question;const next=nextPrompt(g);if(!next)return false;g.question=next;g.deck.push(old);g.options=null;g.assisted=false;}else if(item==='battery'){g.deadline+=60000;}g.inventory[item]--;return true;}
 export function knowledgeRank(g){const average=g.correct?g.score/g.correct:0;return average>=85?'Deep-space Scholar':average>=65?'Pathfinder':average>=40?'Navigator':'Explorer';}
+
+export function beginRareReturn(g,now){
+ if(!['playing','flying'].includes(g.status))return false;
+ g.frozen=rareTime(g,now);
+ if(g.pending){g.stamps.push(g.pending.planet.id);g.pending=null;}
+ g.status='returning';return true;
+}
+export function completeRareReturn(g,now){if(g.status!=='returning')return false;endRare(g,now,'returned');return true;}
