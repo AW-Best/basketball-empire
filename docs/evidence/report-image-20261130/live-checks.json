@@ -1,0 +1,18 @@
+{
+  "source": "1a20e15",
+  "version": "4a8f4f53-c3b7-4bf5-aa3f-daa35067539a",
+  "changed_assets_match": 8,
+  "browser_visits": 321,
+  "first_request": {
+    "visits": 322
+  },
+  "repeat_request": {
+    "visits": 322
+  },
+  "tests": {
+    "odyssey_pass": 30,
+    "full_pass": 523,
+    "full_total": 524,
+    "known_failure": "legacy basketball palm/rim"
+  }
+}
