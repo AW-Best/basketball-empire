@@ -1,4 +1,5 @@
-import {reportText,shareReport} from './voyage-report.mjs?v=home1';
+import {reportText,shareReport,saveReportImage} from './voyage-report.mjs?v=image1';
+import {createReportImage} from './report-image.mjs?v=image1';
 import {PLANET_GUIDE} from './planet-guide.mjs';
 import {PLANETS} from './expedition.js';
 import {topics} from './game.js';
@@ -59,11 +60,21 @@ export function createRareUI({onStamp=()=>{},onBack=()=>{}}={}){
  intercept('#depart','click',()=>{});
  intercept('#share','click',()=>sendReport(false));
  const copyButton=document.createElement('button');copyButton.id='copy-report';copyButton.className='secondary';copyButton.textContent='Copy report';copyButton.hidden=true;$('#share').after(copyButton);copyButton.onclick=()=>sendReport(true);
+ const saveButton=document.createElement('button');saveButton.id='save-report-image';saveButton.className='secondary';saveButton.textContent='Save image';saveButton.hidden=true;$('#share').after(saveButton);
+ let reportImage=null,previewUrl=null;
+ const preview=document.createElement('details');preview.className='report-image-preview';preview.hidden=true;const previewTitle=document.createElement('summary');previewTitle.textContent='Preview share image';const previewImage=document.createElement('img');previewImage.alt='Your Football Odyssey voyage report as a shareable image';preview.append(previewTitle,previewImage);$('#history').before(preview);
+ saveButton.onclick=()=>{if(!reportImage){prepareReportImage();return;}saveReportImage(reportImage);shareStatus.textContent='PNG download started. Share it from your photos or downloads.';};
+ async function prepareReportImage(){
+  const session=game;reportImage=null;$('#share').disabled=true;saveButton.disabled=true;saveButton.textContent='Preparing image…';
+  try{const file=await createReportImage(session,title(session.topic),location.href);if(!active||game!==session)return;
+   reportImage=file;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(file);previewImage.src=previewUrl;preview.hidden=false;$('#share').disabled=false;saveButton.disabled=false;saveButton.textContent='Save image';
+  }catch{if(!active||game!==session)return;saveButton.disabled=false;saveButton.textContent='Retry image';shareStatus.textContent='The image could not be prepared. Retry, or use Copy report.';}
+ }
  const shareStatus=document.createElement('p');shareStatus.className='report-share-status';shareStatus.setAttribute('role','status');shareStatus.hidden=true;$('.result-actions').after(shareStatus);
  async function sendReport(copyOnly){
   const session=game;
-  try{let outcome;if(copyOnly){await navigator.clipboard.writeText(reportText(game,title(game.topic),location.href));outcome='copied';}else outcome=await shareReport(game,title(game.topic),location.href);
-   if(!active||game!==session)return;shareStatus.textContent=outcome==='shared'?'Report shared. Invite someone on a voyage.':outcome==='copied'?'Report copied. Paste it into your favourite chat.':'';
+  try{let outcome;if(copyOnly){await navigator.clipboard.writeText(reportText(game,title(game.topic),location.href));outcome='copied';}else{if(!reportImage)return;outcome=await shareReport(reportImage);}
+   if(!active||game!==session)return;shareStatus.textContent=outcome==='saved'?'PNG download started. This browser cannot share images directly.':outcome==='shared'?'Report image shared. Invite someone on a voyage.':outcome==='copied'?'Report copied. Paste it into your favourite chat.':'';
   }catch{if(!active||game!==session)return;shareStatus.textContent='Select and copy your report below.';const manual=document.createElement('textarea');manual.className='report-manual';manual.readOnly=true;manual.value=reportText(game,title(game.topic),location.href);shareStatus.replaceChildren(document.createTextNode('Select and copy your report below.'),manual);manual.focus();manual.select();}
  }
  function returnHome(){
@@ -117,7 +128,7 @@ export function createRareUI({onStamp=()=>{},onBack=()=>{}}={}){
   promise.then(outcome=>{if(!active||game!==session||outcome.reason==='cancelled')return;completeRareFlight(game,Date.now());onStamp(game.topic,result.planet);render();if(game.status==='playing'){message(`${result.label} discovery! You reached ${result.planet.name}. Try another angle on the next prompt.`);$('.question-card').classList.remove('question-return');void $('.question-card').offsetWidth;$('.question-card').classList.add('question-return');$('#answer').focus({preventScroll:true});}else $('#result').scrollIntoView({block:'center'});});
  }
  function report(){
-  ended=true;clearInterval(ticker);$('#result').hidden=false;copyButton.hidden=false;shareStatus.hidden=false;shareStatus.textContent='';$('#result').classList.add('voyage-report');$('#result-title').textContent=game.reason==='returned'?'Welcome home, explorer.':game.reason==='complete'?'Five planets. Your own path through the stars.':'Your voyage, mapped in discoveries.';
+  ended=true;clearInterval(ticker);$('#result').hidden=false;copyButton.hidden=false;saveButton.hidden=false;shareStatus.hidden=false;shareStatus.textContent='';$('#result').classList.add('voyage-report');$('#result-title').textContent=game.reason==='returned'?'Welcome home, explorer.':game.reason==='complete'?'Five planets. Your own path through the stars.':'Your voyage, mapped in discoveries.';
   $('#result-copy').textContent=`${number(game.miles)} star miles · ${game.correct}/5 planets · Knowledge rank: ${knowledgeRank(game)}. Rarity is a curated game rating, not a player percentile or a measure of intelligence.`;
   let card=$('#report-summary');if(!card){card=document.createElement('div');card.id='report-summary';$('#result-copy').after(card);}card.replaceChildren();
   const score=document.createElement('div');score.className='report-score';const value=document.createElement('strong');value.textContent=number(game.miles);const label=document.createElement('span');label.textContent='STAR MILES EXPLORED';score.append(value,label);
@@ -125,8 +136,9 @@ export function createRareUI({onStamp=()=>{},onBack=()=>{}}={}){
   for(const planet of PLANETS){const stop=document.createElement('span');stop.className='report-stop'+(game.stamps.includes(planet.id)?' discovered':'');const globe=document.createElement('i');globe.className='planet '+planet.id;const name=document.createElement('b');name.textContent=planet.name;const state=document.createElement('small');state.textContent=game.stamps.includes(planet.id)?'DISCOVERED':'NEXT VOYAGE';stop.append(globe,name,state);route.append(stop);}card.append(score,rank,route);
   $('#restart').textContent='Discover another route';$('#share').textContent='Share report';const history=$('#history');history.replaceChildren();
   for(const result of game.history){const row=document.createElement('div');row.className='history-row correct';const left=document.createElement('span');left.textContent=result.planet.name+' · '+result.answer;const right=document.createElement('span');right.textContent=`${result.label} / +${number(result.miles)} star miles`;row.append(left,right);history.append(row);}
+  prepareReportImage();
  }
- function stop(){active=false;flow.cancel();clearInterval(ticker);root.classList.remove('cinematic-flight','returning-home','home-arrived');copyButton.hidden=true;shareStatus.hidden=true;$('#report-summary')?.remove();$('#result').classList.remove('voyage-report');document.body.classList.remove('open-sky-active');document.body.classList.remove('is-cinematic');delete root.dataset.flightPhase;last.hidden=true;$('.play-layout').inert=false;$('.play-layout').removeAttribute('aria-hidden');document.querySelectorAll('#inventory [data-item]').forEach(b=>b.removeAttribute('aria-label'));for(const[s,value]of Object.entries(originalText))$(s).textContent=value;}
+ function stop(){active=false;reportImage=null;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=null;previewImage.removeAttribute('src');preview.hidden=true;preview.open=false;saveButton.hidden=true;$('#share').disabled=false;flow.cancel();clearInterval(ticker);root.classList.remove('cinematic-flight','returning-home','home-arrived');copyButton.hidden=true;shareStatus.hidden=true;$('#report-summary')?.remove();$('#result').classList.remove('voyage-report');document.body.classList.remove('open-sky-active');document.body.classList.remove('is-cinematic');delete root.dataset.flightPhase;last.hidden=true;$('.play-layout').inert=false;$('.play-layout').removeAttribute('aria-hidden');document.querySelectorAll('#inventory [data-item]').forEach(b=>b.removeAttribute('aria-label'));for(const[s,value]of Object.entries(originalText))$(s).textContent=value;}
  function start(topic){
   stop();active=true;document.body.classList.add('open-sky-active');game=createRareVoyage(topic);startRareClock(game,Date.now());optionKey='';ended=false;selectedPlanet=-1;delete root.dataset.journey;
   $('#lobby').hidden=true;$('#flight').hidden=false;$('#flight').className='rare-mode';$('#result').hidden=true;$('#arrival').hidden=true;$('#answer').value='';last.hidden=true;

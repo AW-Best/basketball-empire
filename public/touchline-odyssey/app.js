@@ -1,4 +1,5 @@
-import {createRareUI} from './rare-ui.mjs?v=home1';
+import {updateVisitorCount} from './visitors.mjs?v=visits1';
+import {createRareUI} from './rare-ui.mjs?v=image1';
 import {createScene} from './space-scene.js';
 import {topics,createGame,current,start,guess,skip,finish,remaining} from './game.js';
 import {PLANETS,RULES,shuffle,poolFor,createExpedition,currentQuestion,timeLeft,launch,tick,answerQuestion,useItem,depart,endExpedition,passportKey,readPassport,savePassport} from './expedition.js';
@@ -33,3 +34,5 @@ $('#share').onclick=async()=>{const score=isSpace()?game.correct:game.solved.siz
 const rareUI=createRareUI({onStamp(topic,planet){activeTopic=topic;recordStamp(planet);},onBack(topic){document.querySelector(`[data-topic="${topic}"]`).focus();}});
 function selectFormat(value){format=value;rareUI.stop();document.querySelectorAll('[data-format]').forEach(b=>{b.classList.toggle('selected',b.dataset.format===value);b.setAttribute('aria-pressed',String(b.dataset.format===value));});document.querySelector('[data-topic="mixed"]').hidden=value==='classic';$('#era').hidden=value==='rare';document.querySelector('label[for="era"]').hidden=value==='rare';$('#range-note').textContent=value==='rare'?'Open football prompts · Curated rarity · One correct answer = one planet':value==='space'?'UCL / Ballon d’Or from 2000 · World Cup from 1990 · 5 correct answers per stop':'Five selected years, in chronological order · English & Chinese answers accepted';}
 document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>choose(b.dataset.topic));document.querySelectorAll('[data-format]').forEach(b=>b.onclick=()=>selectFormat(b.dataset.format));selectFormat('rare');renderPassport();
+
+updateVisitorCount(document.querySelector('#visitor-count'));

@@ -62,3 +62,7 @@ html[lang="en"] h1{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font
 .returning-home .scene-art{height:100vh}.rare-mode .returning-home .approach-ship{z-index:5;width:70px}.rare-mode .returning-home .approach-ship svg{width:70px}.returning-home .cinema-discovery>span:first-child{visibility:hidden}
 @media(max-width:700px){.rare-mode .returning-home .cinema-destination{top:105px}}
 .rare-mode .quiz-universe.returning-home .planet-scene{z-index:1;background:transparent}
+
+.report-image-preview{margin:22px 0;color:#c9edab;font-size:12px}.report-image-preview summary{cursor:pointer;padding:12px 0}.report-image-preview img{display:block;width:100%;height:auto;max-width:540px;margin:12px auto;border:1px solid #b4d0c433;border-radius:8px}.voyage-report .result-actions button{min-height:44px}#save-report-image{border-color:#c9edab88;color:#c9edab}
+
+.visitor-scoreboard{display:inline-flex;align-items:center;gap:8px;border:1px solid #c9edab33;border-radius:20px;padding:8px 12px;color:#a9c3cd;font-size:11px;white-space:nowrap}.visitor-scoreboard i{width:5px;height:5px;border-radius:50%;background:#c9edab}.visitor-scoreboard strong{font-variant-numeric:tabular-nums;color:#c9edab;font-size:13px}

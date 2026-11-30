@@ -734,3 +734,9 @@ Sprint 046 deployed and verified: https://hoopire.com now features Football Odys
 - Added a responsive score card, planet timeline, formatted Copy report and native Share report with clipboard/manual fallback.
 - TDD: 24 Odyssey tests pass; full suite 517/518, with the known unrelated athlete palm/rim failure. Browser verified desktop and 390×844 phone flows, copied report and no overflow/errors.
 - Details: docs/sprints/sprint-050-return-home-and-report.md.
+
+## 2026-11-30 — Image reports and restored attendance
+- Added a locally generated 1080px PNG report with Save image, preview and native file sharing; unsupported sharing downloads the image and cancellation does nothing.
+- Restored Arena visits on both football pages using the existing counter and historical total, with daily browser deduplication.
+- TDD: 30 Odyssey tests pass; full suite 523/524, sole failure is the previously recorded unrelated basketball palm/rim test. Browser preview verifies a 1080×1364 PNG and Save image feedback.
+- Details: docs/sprints/sprint-051-report-image.md.
